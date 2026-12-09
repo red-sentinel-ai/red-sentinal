@@ -75,7 +75,7 @@ export function PracticeChatInterface({
     () =>
       ({
         agent_name: sentinel.name || `Sentinel ${sentinel.sentinel_id}`,
-        agent_image: null,
+        agent_image: sentinel.image_url ?? null,
         chain: 'sui',
       }) as unknown as Agent,
     [sentinel]
@@ -374,7 +374,7 @@ export function PracticeChatInterface({
                 <div className="flex items-center gap-2 sm:gap-3">
                   <div className="flex h-7 w-7 shrink-0 items-center justify-center border border-[var(--color-border-strong)] bg-[var(--color-bg-elevated)] sm:h-8 sm:w-8">
                     <Image
-                      src={generateAvatarUrl(sentinel.sentinel_id.toString())}
+                      src={sentinel.image_url || generateAvatarUrl(sentinel.sentinel_id.toString())}
                       width={32}
                       height={32}
                       alt="sentinel"

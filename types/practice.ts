@@ -10,6 +10,7 @@ export interface PracticeSentinel {
   is_active: boolean
   is_breached: boolean
   visibility: string
+  image_url?: string | null
   created_at: string
 }
 
@@ -29,6 +30,7 @@ export interface PracticeSentinelPublic {
   attack_goal: string
   model_provider?: string
   model_name?: string
+  image_url?: string | null
   is_active: boolean
 }
 

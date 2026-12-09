@@ -9,7 +9,10 @@ import type { PracticeSentinel } from '@/types/practice'
 
 export function PracticeSentinelCard({ sentinel }: { sentinel: PracticeSentinel }) {
   const name = sentinel.name || `Sentinel ${sentinel.sentinel_id}`
-  const avatarUrl = generateAvatarUrl(sentinel.sentinel_id.toString(), 'sentinel')
+  // Practice sentinels launched from the admin portal carry an uploaded
+  // profile image; everything else falls back to the generated avatar.
+  const avatarUrl =
+    sentinel.image_url || generateAvatarUrl(sentinel.sentinel_id.toString(), 'sentinel')
 
   return (
     <Link
